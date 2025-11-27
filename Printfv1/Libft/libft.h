@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: qdecross <qdecross@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 08:57:13 by qdecross          #+#    #+#             */
-/*   Updated: 2025/11/26 16:58:23 by qdecross         ###   ########.fr       */
+/*   Updated: 2025/11/21 11:29:18 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,9 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-# include <stdio.h>
+//# include <stdio.h>
 # include <limits.h>
 # include <stdint.h>
-# include <stdarg.h>
 
 /* Bonus structure */
 
@@ -78,11 +77,5 @@ void	ft_lstdelone(t_list *lst, void (*del)(void*));
 void	ft_lstclear(t_list **lst, void (*del)(void*));
 void	ft_lstiter(t_list *lst, void (*f)(void *));
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
-
-/*Printf functions*/
-
-int		master_sorter(char c, va_list args);
-char	*ft_parcing(const char *str);
-int		ft_printf(const char *s, ...);
 
 #endif
