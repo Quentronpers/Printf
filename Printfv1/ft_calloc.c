@@ -1,41 +1,44 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_memchr.c                                        :+:      :+:    :+:   */
+/*   ft_calloc.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/10 13:27:36 by qdecross          #+#    #+#             */
-/*   Updated: 2025/11/13 15:24:11 by qdecross         ###   ########.fr       */
+/*   Created: 2025/11/10 15:26:37 by qdecross          #+#    #+#             */
+/*   Updated: 2025/12/01 09:09:59 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "ft_printf.h"
 
-void	*ft_memchr(const void *s, int c, size_t n)
+void	*ft_calloc(size_t nmemb, size_t size)
 {
-	unsigned char	*tmp_s;
-	unsigned char	tmp_c;
-	size_t			i;
+	void	*ptr;
 
-	i = 0;
-	tmp_s = (unsigned char *) s;
-	tmp_c = (unsigned char) c;
-	while (i < n)
+	if (!nmemb || !size)
 	{
-		if (tmp_s[i] == tmp_c)
-			return ((void *) &tmp_s[i]);
-		i++;
+		ptr = malloc (0);
+		if (!ptr)
+			return (NULL);
+		return (ptr);
 	}
-	return (NULL);
+	if (nmemb > SIZE_MAX / size)
+		return (NULL);
+	ptr = malloc (nmemb * size);
+	if (!ptr)
+		return (NULL);
+	ft_bzero(ptr, nmemb * size);
+	return (ptr);
 }
 /*
 int	main(void)
 {
-	const char	*str = "Salut l'ami";
-	char		*res;
+	char	*res = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
 
-	res = (char *)ft_memchr(str, 'b', 4);
 	printf("%s\n", res);
+	res = (char *) ft_calloc(25, sizeof(char));
+	printf("%s\n", res);
+	free(res);
 	return (0);
 }*/

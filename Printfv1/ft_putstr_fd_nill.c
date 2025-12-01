@@ -1,33 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strncmp.c                                       :+:      :+:    :+:   */
+/*   ft_putstr_fd_nill.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/10 12:59:49 by qdecross          #+#    #+#             */
-/*   Updated: 2025/11/13 15:12:10 by qdecross         ###   ########.fr       */
+/*   Created: 2025/11/13 11:24:03 by qdecross          #+#    #+#             */
+/*   Updated: 2025/12/01 09:10:00 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "ft_printf.h"
 
-int	ft_strncmp(const char *s1, const char *s2, size_t n)
+int	ft_putstr_fd_nill(char *s, int fd)
 {
-	size_t	i;
-
-	i = 0;
-	while ((s1[i] || s2[i]) && i < n)
-	{
-		if (s1[i] != s2[i])
-			return ((unsigned char) s1[i] - (unsigned char) s2[i]);
-		i++;
-	}
-	return (0);
+	if (s)
+		return (write(fd, s, ft_strlen(s)));
+	return (write(fd, "(nil)", 6));
 }
+
 /*
 int	main(void)
 {
-	printf("%d", ft_strncmp("salut la team", "salut c'est moi", 20));
+	ft_putstr_fd("Salut", 1);
 	return (0);
 }*/

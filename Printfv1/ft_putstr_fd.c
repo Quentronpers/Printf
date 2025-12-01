@@ -1,26 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_isdigit.c                                       :+:      :+:    :+:   */
+/*   ft_putstr_fd.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/06 11:59:35 by qdecross          #+#    #+#             */
-/*   Updated: 2025/11/13 13:50:11 by qdecross         ###   ########.fr       */
+/*   Created: 2025/11/13 11:24:03 by qdecross          #+#    #+#             */
+/*   Updated: 2025/12/01 09:10:00 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "ft_printf.h"
 
-int	ft_isdigit(int c)
+int	ft_putstr_fd(char *s, int fd)
 {
-	if (c >= '0' && c <= '9')
-		return (1);
-	return (0);
+	if (s)
+		return (write(fd, s, ft_strlen(s)));
+	return (write(fd, "(null)", 6));
 }
+
 /*
 int	main(void)
 {
-	printf("%d", ft_isdigit('1'));
+	ft_putstr_fd("Salut", 1);
 	return (0);
 }*/

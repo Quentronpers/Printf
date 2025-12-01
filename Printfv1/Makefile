@@ -6,62 +6,27 @@
 #    By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/12 09:39:22 by qdecross          #+#    #+#              #
-#    Updated: 2025/11/20 10:59:52 by qdecross         ###   ########.fr        #
+#    Updated: 2025/12/01 10:25:35 by qdecross         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = libft.a
+NAME = libftprintf.a
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
-SRC = ft_atoi.c \
+SRC = ft_printf.c \
+	ft_sorting.c \
+	ft_strlen.c \
 	ft_bzero.c \
 	ft_calloc.c \
-	ft_isalnum.c \
-	ft_isalpha.c \
-	ft_isascii.c \
-	ft_isdigit.c \
-	ft_isprint.c \
-	ft_memchr.c \
-	ft_memcmp.c \
-	ft_memcpy.c \
-	ft_memmove.c \
-	ft_memset.c \
-	ft_strchr.c \
-	ft_strdup.c \
-	ft_strlcat.c \
-	ft_strlcpy.c \
-	ft_strlen.c \
-	ft_strncmp.c \
-	ft_strnstr.c \
-	ft_strrchr.c \
-	ft_tolower.c \
-	ft_toupper.c \
-	ft_substr.c \
-	ft_strjoin.c \
-	ft_strtrim.c \
-	ft_split.c \
 	ft_itoa.c \
-	ft_strmapi.c \
-	ft_striteri.c \
 	ft_putchar_fd.c \
 	ft_putstr_fd.c \
-	ft_putendl_fd.c \
-	ft_putnbr_fd.c
+	ft_putstr_fd_nill.c \
+	ft_itoa_base_us.c \
+	
 
 OBJS = $(SRC:.c=.o)
-
-BONUS = ft_lstnew_bonus.c \
-	ft_lstadd_front_bonus.c \
-	ft_lstsize_bonus.c \
-	ft_lstlast_bonus.c \
-	ft_lstadd_back_bonus.c \
-	ft_lstdelone_bonus.c \
-	ft_lstclear_bonus.c \
-	ft_lstiter_bonus.c \
-	ft_lstmap_bonus.c
-
-BONUS_OBJS = $(BONUS:.c=.o)
 
 all: $(NAME)
 
@@ -69,20 +34,14 @@ $(NAME): $(OBJS)
 	ar rcs $(NAME) $(OBJS)
 
 clean:
-	rm -rf $(OBJS) $(BONUS_OBJS) .bonus
+	rm -rf $(OBJS)
 
 fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
 
-%.o: %.c libft.h
+%.o: %.c ft_printf.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
-bonus: .bonus
-
-.bonus: $(OBJS) $(BONUS_OBJS)
-		ar rcs $(NAME) $(OBJS) $(BONUS_OBJS)
-		@touch .bonus
-
-.PHONY : all clean fclean re bonus
+.PHONY : all clean fclean re

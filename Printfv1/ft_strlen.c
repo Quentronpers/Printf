@@ -1,25 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_toupper.c                                       :+:      :+:    :+:   */
+/*   ft_strlen.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/10 11:25:36 by qdecross          #+#    #+#             */
-/*   Updated: 2025/11/13 15:01:28 by qdecross         ###   ########.fr       */
+/*   Created: 2025/11/06 13:41:01 by qdecross          #+#    #+#             */
+/*   Updated: 2025/12/01 09:10:00 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "ft_printf.h"
 
-int	ft_toupper(int c)
+size_t	ft_strlen(const char *s)
 {
-	if (c >= 97 && c <= 122)
-		return (c - 32);
-	return (c);
+	size_t	i;
+
+	i = 0;
+	while (s[i] != '\0')
+		i++;
+	return (i);
 }
 /*
 int	main(void)
 {
-	printf("%c", ft_toupper('c'));
+	printf("%zu", ft_strlen("salut"));
+	return (0);
 }*/

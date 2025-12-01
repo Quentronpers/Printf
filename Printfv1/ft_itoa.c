@@ -6,11 +6,11 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/13 10:22:39 by qdecross          #+#    #+#             */
-/*   Updated: 2025/11/13 16:06:32 by qdecross         ###   ########.fr       */
+/*   Updated: 2025/12/01 09:10:00 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "ft_printf.h"
 
 static int	number_lenght(long nbr)
 {

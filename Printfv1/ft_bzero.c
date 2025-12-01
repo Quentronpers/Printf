@@ -1,38 +1,37 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strdup.c                                        :+:      :+:    :+:   */
+/*   ft_bzero.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/12 08:32:47 by qdecross          #+#    #+#             */
-/*   Updated: 2025/11/20 13:13:06 by qdecross         ###   ########.fr       */
+/*   Created: 2025/11/06 15:13:41 by qdecross          #+#    #+#             */
+/*   Updated: 2025/12/01 09:09:59 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "ft_printf.h"
 
-char	*ft_strdup(const char *s)
+void	ft_bzero(void *s, size_t n)
 {
-	char	*dup;
-	char	*tmp_s;
-	size_t	i;
+	unsigned char	*tmp;
 
-	tmp_s = (char *) s;
-	i = ft_strlen(tmp_s) + 1;
-	dup = ft_calloc(i, sizeof(char));
-	if (!dup)
-		return (NULL);
-	ft_memcpy(dup, tmp_s, i);
-	return (dup);
+	tmp = (unsigned char *) s;
+	while (n > 0)
+	{
+		*(tmp++) = 0;
+		n--;
+	}
 }
 /*
 int	main(void)
 {
-	char	*res;
+	char	buf[20] = "Hello World!";
+	size_t	decalage_memoire = 5;
 
-	res = ft_strdup("Salut la team");
-	printf("%s", res);
-	free(res);
+	printf("%s\n", buf);
+	ft_bzero(buf, decalage_memoire);
+	printf("%s\n", buf + decalage_memoire);
+
 	return (0);
 }*/
